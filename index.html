@@ -186,7 +186,6 @@ footer p{max-width:75ch}
 <footer>
   <div class="wrap">
     <p><b>Datavow is a readiness check, not legal advice.</b> It summarises duties in the Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025 (India), and Regulation (EU) 2016/679 and the UK GDPR. Laws change and your situation may differ, so confirm important decisions with a qualified professional.</p>
-    <p>Built by Rama Chandra M, Anantapur, India. Contact: <a href="mailto:rama@aievaluationlab.tech">rama@aievaluationlab.tech</a></p>
   </div>
 </footer>
 
@@ -363,7 +362,7 @@ footer p{max-width:75ch}
     cta.appendChild(el('p', '', 'Book a fixed-price readiness review. We go through your actual forms, vendors and systems, and give you a prioritised plan and draft notices. Small businesses only.'));
     var mail = el('a', 'btn', 'Request a readiness review');
     var summary = 'Readiness score: ' + score + '%. Gaps: ' + gaps.map(function(g){ return g.id; }).join(', ');
-    mail.href = 'mailto:rama@aievaluationlab.tech?subject=' + encodeURIComponent('Datavow readiness review') + '&body=' + encodeURIComponent('Hi,\n\nI used the Datavow check (' + scope + ').\n' + summary + '\n\nBusiness name:\nSector:\nNumber of staff:\n');
+    mail.href = 'mailto:hello@aievaluationlab.tech?subject=' + encodeURIComponent('Datavow readiness review') + '&body=' + encodeURIComponent('Hi,\n\nI used the Datavow check (' + scope + ').\n' + summary + '\n\nBusiness name:\nSector:\nNumber of staff:\n');
     var pr = el('button', 'btn secondary', 'Print or save as PDF'); pr.type = 'button'; pr.style.marginLeft = '10px'; pr.style.color = '#fff'; pr.style.borderColor = '#5a6573';
     pr.addEventListener('click', function(){ window.print(); });
     cta.appendChild(mail); cta.appendChild(pr); r.appendChild(cta);
