@@ -195,6 +195,39 @@ section{padding:60px 0}
 .thanks{display:none;background:var(--ok-soft);color:var(--ok);border-bottom:1px solid var(--line)}
 .thanks .wrap{padding:16px 0}
 .thanks:target{display:block}
+
+#demo{padding-top:64px}
+.sim{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.sim-tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.sim-tabs button{background:#fff;border:0;border-right:1px solid var(--line);padding:14px 18px;text-align:left;cursor:pointer;font:inherit;color:var(--muted);position:relative}
+.sim-tabs button:last-child{border-right:0}
+.sim-tabs button b{display:block;color:var(--ink);font-weight:600}
+.sim-tabs button span{font-size:13px}
+.sim-tabs button[aria-selected=true]{background:var(--seal-soft)}
+.sim-tabs button[aria-selected=true]:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--seal)}
+.sim-body{display:grid;grid-template-columns:1.35fr .65fr}
+.console{background:#141b24;color:#d7dde5;min-height:380px;display:flex;flex-direction:column}
+.console-bar{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid #263140;font:500 13px ui-monospace,SFMono-Regular,Menlo,monospace;color:#9aa6b4}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:#3a4656}
+.replay{margin-left:auto;background:transparent;border:1px solid #3a4656;color:#d7dde5;border-radius:8px;padding:4px 10px;font:500 12px var(--sans);cursor:pointer}
+.replay:hover{border-color:#9aa6b4}
+.lines{list-style:none;margin:0;padding:12px 14px;overflow:auto;max-height:360px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;display:grid;gap:6px;align-content:start}
+.ln{display:grid;grid-template-columns:22px 1fr;column-gap:8px;animation:ln .25s ease-out}
+.ln .st{font-weight:700;text-align:center;border-radius:4px}
+.ln.pass .st{color:#7fd3a6}.ln.warn .st{color:#f0c36b}.ln.fail .st{color:#f09a9f}
+.ln.pass .tx{color:#9aa6b4}
+.ln .rf{grid-column:2;color:#6f7c8c;font-size:12px}
+@keyframes ln{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.sim-result{padding:22px;display:flex;flex-direction:column;gap:12px;border-left:1px solid var(--line)}
+.sr-score{display:flex;align-items:center;gap:14px}
+.sr-score .n{font:600 34px/1 var(--serif)}
+.sr-score .l{font-size:13px;color:var(--muted)}
+#sim-ring{transition:stroke-dashoffset .25s}
+.sr-h{font-weight:600;margin-top:6px}
+.sr-fixes{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:14px}
+.sr-fixes li{display:flex;gap:8px;align-items:flex-start}
+.sr-fixes .muted{color:var(--faint)}
+.sim-result .btn{margin-top:auto;align-self:start}
 @media (max-width:960px){
   .hero .wrap{grid-template-columns:1fr}
   .who{grid-template-columns:1fr 1fr}
@@ -204,6 +237,10 @@ section{padding:60px 0}
   .faq{grid-template-columns:1fr}
   footer .wrap{grid-template-columns:1fr}
   .contact-grid{grid-template-columns:1fr}
+  .sim-body{grid-template-columns:1fr}
+  .sim-result{border-left:0;border-top:1px solid var(--line)}
+  .sim-tabs{grid-template-columns:1fr 1fr}
+  .console{min-height:280px}
 }
 @media (max-width:640px){
   .top nav a:not(.btn){display:none}
@@ -217,7 +254,7 @@ section{padding:60px 0}
   .cform .two{grid-template-columns:1fr}
 }
 @media print{
-  #contact,.thanks,.laws-strip,.top,.hero,#deadlines,#who,#pricing,#faq,footer,.side,.nav,.rep-cta,#check .sec-head{display:none!important}
+  #demo,#contact,.thanks,.laws-strip,.top,.hero,#deadlines,#who,#pricing,#faq,footer,.side,.nav,.rep-cta,#check .sec-head{display:none!important}
   body,#check{background:#fff}.app{border:0;display:block}.stage{padding:0}
 }
 </style>
@@ -230,6 +267,7 @@ section{padding:60px 0}
       Datavow
     </a>
     <nav aria-label="Main">
+      <a href="#demo">Demo</a>
       <a href="#deadlines">Deadlines</a>
       <a href="#who">Who it's for</a>
       <a href="#pricing">Pricing</a>
@@ -249,7 +287,7 @@ section{padding:60px 0}
       <p class="lede">Datavow tells you what India's DPDP Act and the EU and UK GDPR expect of you, where you fall short, and what to fix first. Plain questions in, a ranked fix list out, every item tied to the rule it comes from.</p>
       <div class="cta-row">
         <a class="btn" href="#check">Run the free check</a>
-        <a class="btn ghost" href="#pricing">See plans</a>
+        <a class="btn ghost" href="#demo">Watch a demo</a>
       </div>
       <p class="fine">Five minutes. Runs in your browser; nothing you enter is sent or stored.</p>
     </div>
@@ -274,6 +312,35 @@ section{padding:60px 0}
 </section>
 
 <div class="laws-strip"><div class="wrap"><span>Checks against</span><b>DPDP Act 2023</b><b>DPDP Rules 2025</b><b>EU GDPR</b><b>UK GDPR</b><span class="soon">Next: US state laws · EU AI Act</span></div></div>
+<section id="demo">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>See it in action</h2>
+      <p>Pick a sample business and watch Datavow check it, item by item. These are illustrative profiles, not real companies.</p>
+    </div>
+    <div class="sim">
+      <div class="sim-tabs" role="tablist" aria-label="Sample businesses">
+        <button role="tab" id="t-clinic" aria-controls="sim-panel" aria-selected="true" data-s="clinic"><b>City clinic</b><span>India · 20 beds</span></button>
+        <button role="tab" id="t-school" aria-controls="sim-panel" aria-selected="false" tabindex="-1" data-s="school"><b>Coaching centre</b><span>India · students under 18</span></button>
+        <button role="tab" id="t-store" aria-controls="sim-panel" aria-selected="false" tabindex="-1" data-s="store"><b>Online store</b><span>India and EU buyers</span></button>
+        <button role="tab" id="t-saas" aria-controls="sim-panel" aria-selected="false" tabindex="-1" data-s="saas"><b>SaaS startup</b><span>Indian team, UK clients</span></button>
+      </div>
+      <div class="sim-body" id="sim-panel" role="tabpanel" aria-labelledby="t-clinic">
+        <div class="console">
+          <div class="console-bar"><span class="dots"><i></i><i></i><i></i></span><span id="sim-title">datavow check · City clinic</span><button class="replay" id="sim-replay" type="button">Replay</button></div>
+          <ol class="lines" id="sim-lines" aria-live="polite"></ol>
+        </div>
+        <div class="sim-result" id="sim-result">
+          <div class="sr-score"><svg class="ring" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="36" stroke="#dde2e8"/><circle id="sim-ring" cx="42" cy="42" r="36" stroke="#7a1f2b" stroke-dasharray="226" stroke-dashoffset="226" transform="rotate(-90 42 42)" stroke-linecap="round"/></svg><div><div class="n" id="sim-score">0%</div><div class="l" id="sim-sub">checking…</div></div></div>
+          <div class="sr-h">Top fixes</div>
+          <ol class="sr-fixes" id="sim-fixes"><li class="muted">Appears when the check finishes.</li></ol>
+          <a class="btn" href="#check">Run it for your business</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="deadlines" class="band-white">
   <div class="wrap">
     <div class="sec-head">
@@ -569,6 +636,67 @@ section{padding:60px 0}
     if (k in map){ var bs = stage.querySelectorAll('.opt'); if (bs[map[k]]){ e.preventDefault(); bs[map[k]].click(); } }
   });
   document.querySelectorAll('[data-need]').forEach(function(a){ a.addEventListener('click', function(){ document.querySelector('#cform select[name=need]').value = a.dataset.need; }); });
+
+  // ---- simulator ----
+  var P = {
+    clinic:{name:'City clinic', jur:'IN', kids:false, a:{map:'no',notice:'yes',lang:'no',consent:'yes',withdraw:'unsure',rights:'no',contact:'yes',security:'unsure',breach:'no',vendors:'no',retention:'no',staff:'yes'}},
+    school:{name:'Coaching centre', jur:'IN', kids:true, a:{map:'yes',notice:'yes',lang:'yes',consent:'unsure',withdraw:'no',rights:'no',contact:'yes',security:'no',breach:'no',vendors:'unsure',retention:'no',staff:'no',kidsconsent:'no',kidstrack:'unsure'}},
+    store:{name:'Online store', jur:'BOTH', kids:false, a:{map:'no',notice:'yes',lang:'no',consent:'no',withdraw:'yes',rights:'unsure',contact:'yes',security:'yes',breach:'no',vendors:'unsure',retention:'no',staff:'unsure',transfer:'no',rep:'no',dpia:'yes'}},
+    saas:{name:'SaaS startup', jur:'EU', kids:false, a:{map:'yes',notice:'yes',consent:'yes',withdraw:'yes',rights:'yes',contact:'yes',security:'yes',breach:'unsure',vendors:'yes',retention:'no',staff:'yes',transfer:'no',rep:'unsure',dpia:'yes'}}
+  };
+  var OK = {"map": "Data map kept", "notice": "Privacy notice given at collection", "lang": "Notice available in local languages", "consent": "Consent is opt-in and purpose-limited", "withdraw": "Easy to withdraw consent", "rights": "Process for data requests", "contact": "Privacy contact published", "security": "Safeguards in place", "breach": "Breach plan written", "vendors": "Vendor data contracts signed", "retention": "Old data deleted on schedule", "staff": "Staff trained, access by role", "kidsconsent": "Parental consent verified", "kidstrack": "No tracking aimed at children", "transfer": "Approved transfer route for EU/UK data", "rep": "EU/UK representative appointed", "dpia": "Risk assessment done"};
+  var simTimer = null, reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function simList(pr){ var w = pr.jur === 'BOTH' ? ['IN','EU'] : [pr.jur]; return Q.filter(function(q){ if (q.kids && !pr.kids) return false; return q.j.some(function(x){ return w.indexOf(x) >= 0; }); }); }
+  function runSim(key){
+    clearTimeout(simTimer);
+    var pr = P[key], L = simList(pr), lines = document.getElementById('sim-lines'), fixes = document.getElementById('sim-fixes');
+    document.getElementById('sim-title').textContent = 'datavow check \u00b7 ' + pr.name + ' \u00b7 ' + (pr.jur === 'BOTH' ? 'India + EU/UK' : pr.jur === 'IN' ? 'India' : 'EU/UK');
+    lines.innerHTML = ''; fixes.innerHTML = '<li class="muted">Appears when the check finishes.</li>';
+    var ring = document.getElementById('sim-ring'), sc = document.getElementById('sim-score'), sub = document.getElementById('sim-sub');
+    ring.style.strokeDashoffset = 226; sc.textContent = '0%'; sub.textContent = 'checking\u2026';
+    var ok = 0, i = 0;
+    function step(){
+      if (i >= L.length){ finish(); return; }
+      var q = L[i], v = pr.a[q.id] || 'no', li = el('li', 'ln ' + (v === 'yes' ? 'pass' : v === 'unsure' ? 'warn' : 'fail'));
+      li.appendChild(el('span', 'st', v === 'yes' ? '\u2713' : v === 'unsure' ? '?' : '\u2715'));
+      li.appendChild(el('span', 'tx', v === 'yes' ? OK[q.id] : q.g + (v === 'unsure' ? ' (not sure)' : '')));
+      var refs = []; ['IN','EU'].forEach(function(x){ if (q.ref[x] && (pr.jur === 'BOTH' || pr.jur === x)) refs.push(q.ref[x]); });
+      li.appendChild(el('span', 'rf', refs.join(' \u00b7 ')));
+      lines.appendChild(li); lines.scrollTop = lines.scrollHeight;
+      if (v === 'yes') ok++;
+      var pct = Math.round(ok / L.length * 100); sc.textContent = pct + '%'; ring.style.strokeDashoffset = 226 - 226 * ok / L.length;
+      i++; simTimer = setTimeout(step, reduce ? 0 : 260);
+    }
+    function finish(){
+      var order = {high:0, medium:1, low:2};
+      var gaps = L.filter(function(q){ return pr.a[q.id] !== 'yes'; }).sort(function(a,b){ return order[a.risk] - order[b.risk]; });
+      sub.textContent = ok + ' of ' + L.length + ' in place \u00b7 ' + gaps.length + ' gaps, ' + gaps.filter(function(g){ return g.risk === 'high'; }).length + ' high risk';
+      fixes.innerHTML = '';
+      gaps.slice(0, 3).forEach(function(g){ var f = el('li'); f.appendChild(el('span', 'pill ' + g.risk, g.risk.charAt(0).toUpperCase() + g.risk.slice(1))); f.appendChild(el('span', '', g.g)); fixes.appendChild(f); });
+    }
+    step();
+  }
+  var tabs = [].slice.call(document.querySelectorAll('.sim-tabs [role=tab]'));
+  function pick(t, focus){
+    tabs.forEach(function(x){ var on = x === t; x.setAttribute('aria-selected', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1; });
+    document.getElementById('sim-panel').setAttribute('aria-labelledby', t.id);
+    if (focus) t.focus(); runSim(t.dataset.s);
+  }
+  tabs.forEach(function(t, k){
+    t.addEventListener('click', function(){ pick(t); });
+    t.addEventListener('keydown', function(e){
+      var n = null;
+      if (e.key === 'ArrowRight') n = tabs[(k + 1) % tabs.length];
+      else if (e.key === 'ArrowLeft') n = tabs[(k - 1 + tabs.length) % tabs.length];
+      else if (e.key === 'Home') n = tabs[0]; else if (e.key === 'End') n = tabs[tabs.length - 1];
+      if (n){ e.preventDefault(); pick(n, true); }
+    });
+  });
+  document.getElementById('sim-replay').addEventListener('click', function(){ pick(tabs.filter(function(t){ return t.getAttribute('aria-selected') === 'true'; })[0]); });
+  var started = false;
+  if ('IntersectionObserver' in window){
+    new IntersectionObserver(function(es, ob){ es.forEach(function(e){ if (e.isIntersecting && !started){ started = true; runSim('clinic'); ob.disconnect(); } }); }, {threshold:.35}).observe(document.getElementById('demo'));
+  } else { runSim('clinic'); }
   fresh(); render(false);
 })();
 </script>
