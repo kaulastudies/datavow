@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datavow · Privacy readiness check for India's DPDP Act and GDPR</title>
+<meta name="description" content="A free, private readiness check for small businesses. Answer plain questions and see what India's DPDP Act and the EU/UK GDPR expect from you, ranked by risk.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%237a1f2b'/%3E%3Cpath d='M10 16.5l4 4 8-9' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6573; --line:#d9dee5; --bg:#f3f5f8; --card:#ffffff;
+  --seal:#7a1f2b; --seal-soft:#f6e9eb; --ok:#1f6b4a; --ok-soft:#e5f2eb; --warn:#8a5a00; --warn-soft:#fbf1dc;
+  --serif:"Newsreader",Georgia,serif; --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:var(--seal)}
+:focus-visible{outline:3px solid var(--seal);outline-offset:3px;border-radius:4px}
+.wrap{width:min(980px,calc(100% - 40px));margin:0 auto}
+header.top{border-bottom:1px solid var(--line);background:var(--card)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;text-decoration:none;color:var(--ink)}
+.brand svg{width:28px;height:28px}
+.top nav a{font-size:14px;text-decoration:none;color:var(--muted);margin-left:20px}
+.top nav a:hover{color:var(--ink)}
+.hero{padding:64px 0 40px}
+.hero h1{font:600 clamp(32px,5vw,48px)/1.12 var(--serif);margin:0 0 16px;max-width:15ch;letter-spacing:-.01em}
+.hero p.lede{font-size:18px;color:var(--muted);max-width:60ch;margin:0 0 28px}
+.deadline{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:200px}
+.chip b{display:block;font:600 22px/1.2 var(--serif)}
+.chip span{font-size:13px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--seal);color:#fff;border:0;border-radius:10px;padding:13px 22px;font:600 15px var(--sans);cursor:pointer;text-decoration:none}
+.btn:hover{background:#651823}
+.btn.secondary{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.secondary:hover{background:var(--card)}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+section{padding:32px 0}
+h2{font:600 28px/1.2 var(--serif);margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 24px;max-width:62ch}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.how li{list-style:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.how ol{padding:0;margin:0;display:contents}
+.how b{display:block;margin-bottom:4px}
+.how .n{font:600 14px var(--sans);color:var(--seal)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px}
+fieldset{border:0;padding:0;margin:0 0 20px}
+legend{font-weight:600;margin-bottom:10px}
+.choices{display:flex;flex-wrap:wrap;gap:10px}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0;width:1px;height:1px}
+.choice label{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;font-size:15px;background:#fff}
+.choice input:checked+label{background:var(--seal);border-color:var(--seal);color:#fff}
+.choice input:focus-visible+label{outline:3px solid var(--seal);outline-offset:3px}
+.q{border-top:1px solid var(--line);padding:18px 0}
+.q:first-of-type{border-top:0}
+.q .qt{font-weight:500;margin:0 0 4px}
+.q .qh{font-size:14px;color:var(--muted);margin:0 0 10px}
+.q .tag{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-left:6px;white-space:nowrap}
+.progress{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:4px 0 20px}
+.progress i{display:block;height:100%;width:0;background:var(--seal);transition:width .2s}
+.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:8px}
+#result{display:none}
+.score{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+.score .big{font:600 56px/1 var(--serif)}
+.score .lbl{color:var(--muted);font-size:14px}
+.gap{border:1px solid var(--line);border-left:4px solid var(--seal);border-radius:10px;padding:16px 18px;margin:12px 0;background:#fff}
+.gap.medium{border-left-color:var(--warn)}
+.gap.low{border-left-color:#6b7a8c}
+.gap h3{font-size:16px;margin:0 0 4px}
+.gap .risk{font-size:12px;font-weight:600;text-transform:none;border-radius:6px;padding:2px 8px;margin-right:8px}
+.risk.high{background:var(--seal-soft);color:var(--seal)}
+.risk.medium{background:var(--warn-soft);color:var(--warn)}
+.risk.low{background:#edf0f3;color:#4a5563}
+.gap p{margin:6px 0 0;font-size:15px}
+.gap .ref{font-size:13px;color:var(--muted)}
+.good{background:var(--ok-soft);color:var(--ok);border-radius:10px;padding:12px 16px;margin:12px 0}
+.cta{background:var(--ink);color:#fff;border-radius:14px;padding:28px;margin-top:24px}
+.cta h3{font:600 22px var(--serif);margin:0 0 6px}
+.cta p{color:#c9d1db;margin:0 0 16px;max-width:60ch}
+.cta .btn{background:#fff;color:var(--ink)}
+.coverage{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.cov{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.cov b{display:block}
+.cov span{font-size:13px;color:var(--muted)}
+.cov.live{border-color:var(--seal)}
+.cov .st{display:inline-block;font-size:12px;font-weight:600;margin-bottom:6px}
+.cov.live .st{color:var(--seal)}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);font-size:14px;margin-top:24px}
+footer p{max-width:75ch}
+@media (max-width:760px){.how,.coverage{grid-template-columns:1fr 1fr}.top nav a:not(:last-child){display:none}}
+@media (max-width:480px){.how,.coverage{grid-template-columns:1fr}.panel{padding:20px}}
+@media print{header.top,.hero,#how,#coverage,#start,.actions,.cta .btn,footer nav{display:none!important}#result{display:block!important}body{background:#fff}.panel{border:0;padding:0}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#7a1f2b"/><path d="M10 16.5l4 4 8-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Datavow
+    </a>
+    <nav aria-label="Main"><a href="#how">How it works</a><a href="#coverage">Coverage</a><a href="#check">Start the check</a></nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <h1>Know what privacy law asks of your business.</h1>
+    <p class="lede">Answer plain questions about the personal data you handle. Datavow shows what India's DPDP Act and the EU and UK GDPR expect, where you fall short, and what to fix first. Free, and nothing you enter leaves your browser.</p>
+    <div class="deadline">
+      <div class="chip"><b id="days">…</b><span>until India's DPDP duties apply (13 May 2027)</span></div>
+      <div class="chip"><b>In force</b><span>EU and UK GDPR, for anyone serving people there</span></div>
+    </div>
+    <a class="btn" href="#check">Start the readiness check</a>
+    <p class="note">About 5 minutes. A readiness check, not legal advice.</p>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="sub">Built for clinics, schools, shops, agencies and startups that handle customer or staff data but don't have a legal team.</p>
+    <div class="how"><ol>
+      <li><span class="n">Step 1</span><b>Pick where you operate</b>India, the EU or UK, or both. We only ask what applies to you.</li>
+      <li><span class="n">Step 2</span><b>Answer plain questions</b>Yes, No or Not sure. No legal terms needed.</li>
+      <li><span class="n">Step 3</span><b>Get your gap report</b>Each gap ranked by risk, with the rule it comes from. Print or save it as a PDF.</li>
+    </ol></div>
+  </div>
+</section>
+
+<section id="check">
+  <div class="wrap">
+    <div class="panel" id="start">
+      <h2>Readiness check</h2>
+      <p class="sub">Your answers stay on this device. Nothing is sent or stored.</p>
+      <fieldset>
+        <legend>Where do you have customers, users or staff?</legend>
+        <div class="choices" role="radiogroup">
+          <div class="choice"><input type="radio" name="jur" id="j-in" value="IN"><label for="j-in">India</label></div>
+          <div class="choice"><input type="radio" name="jur" id="j-eu" value="EU"><label for="j-eu">EU or UK</label></div>
+          <div class="choice"><input type="radio" name="jur" id="j-both" value="BOTH" checked><label for="j-both">Both</label></div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Do you handle personal data of children?</legend>
+        <p class="qh" style="font-size:14px;color:var(--muted);margin:-4px 0 10px">Under 18 in India. In the EU, under 16 by default (some countries set 13 to 15). In the UK, under 13.</p>
+        <div class="choices">
+          <div class="choice"><input type="radio" name="kids" id="k-y" value="yes"><label for="k-y">Yes</label></div>
+          <div class="choice"><input type="radio" name="kids" id="k-n" value="no" checked><label for="k-n">No</label></div>
+        </div>
+      </fieldset>
+      <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+      <p id="count" class="note" aria-live="polite"></p>
+      <div id="questions"></div>
+      <div class="actions">
+        <button class="btn" id="go" type="button">See my gap report</button>
+        <button class="btn secondary" id="reset" type="button">Start over</button>
+      </div>
+    </div>
+
+    <div class="panel" id="result" tabindex="-1" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="coverage">
+  <div class="wrap">
+    <h2>Coverage</h2>
+    <p class="sub">We add a law only once every question is checked against its official text.</p>
+    <div class="coverage">
+      <div class="cov live"><span class="st">Live</span><b>India, DPDP Act 2023</b><span>and the DPDP Rules, 2025</span></div>
+      <div class="cov live"><span class="st">Live</span><b>EU and UK GDPR</b><span>core duties for small businesses</span></div>
+      <div class="cov"><span class="st">Next</span><b>US state privacy laws</b><span>California and others</span></div>
+      <div class="cov"><span class="st">Next</span><b>AI rules</b><span>EU AI Act transparency duties</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Datavow is a readiness check, not legal advice.</b> It summarises duties in the Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025 (India), and Regulation (EU) 2016/679 and the UK GDPR. Laws change and your situation may differ, so confirm important decisions with a qualified professional.</p>
+    <p>Built by Rama Chandra M, Anantapur, India. Contact: <a href="mailto:rama@aievaluationlab.tech">rama@aievaluationlab.tech</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Days until the main DPDP obligations commence (13 May 2027, IST).
+  var target = new Date('2027-05-13T00:00:00+05:30');
+  var d = Math.ceil((target - new Date()) / 86400000);
+  document.getElementById('days').textContent = d > 0 ? d + ' days' : 'In force';
+
+  // Each item: where it applies, risk if missing, and the rule it comes from.
+  var Q = [
+    {id:'map', t:'Do you keep a written list of the personal data you collect, why you collect it and where it is stored?',
+     h:'Names, phone numbers, emails, health or payment details, IDs, staff records.',
+     j:['IN','EU'], risk:'high',
+     fix:'List every type of personal data, its purpose, where it lives and who can see it. Every other duty depends on this.',
+     ref:{IN:'Underpins DPDP Act s.5 (notice) and s.8 (obligations of a Data Fiduciary)', EU:'GDPR Art. 30 (records of processing) and Art. 5(2) (accountability)'}},
+    {id:'notice', t:'Before or when you collect data, do you give people a clear notice of what you collect, why, and how to use their rights?',
+     h:'For example a short privacy notice on your form, app or website.',
+     j:['IN','EU'], risk:'high',
+     fix:'Publish a plain-language notice that lists the data, the purpose, how to withdraw consent and how to complain.',
+     ref:{IN:'DPDP Act s.5 and DPDP Rules, Rule 3 (notice)', EU:'GDPR Arts. 12 to 14 (transparency)'}},
+    {id:'lang', t:'Can you give your notice in English or another language listed in the Eighth Schedule of the Constitution if someone asks?',
+     h:'For example Hindi, Telugu, Tamil, Bengali or Marathi.',
+     j:['IN'], risk:'medium',
+     fix:'Prepare your notice in the main local languages of the people you serve.',
+     ref:{IN:'DPDP Act s.5(3)'}},
+    {id:'consent', t:'When you rely on consent, is it opt-in (no pre-ticked boxes) and limited to what you need for the stated purpose?',
+     h:'Consent should be a clear yes for a specific purpose, not bundled into terms of service.',
+     j:['IN','EU'], risk:'high',
+     fix:'Use unticked opt-in boxes per purpose, collect only what that purpose needs, and record when and how consent was given.',
+     ref:{IN:'DPDP Act s.6(1) and s.7 (legitimate uses)', EU:'GDPR Arts. 6 and 7 (lawful basis and conditions for consent)'}},
+    {id:'withdraw', t:'Can people withdraw consent as easily as they gave it?',
+     h:'If they ticked a box online, they should be able to undo it online too.',
+     j:['IN','EU'], risk:'medium',
+     fix:'Add a simple withdraw option in the same place consent was given, and stop processing once it is used.',
+     ref:{IN:'DPDP Act s.6(4)', EU:'GDPR Art. 7(3)'}},
+    {id:'rights', t:'Do you have a process to answer requests to see, correct or delete someone\'s data?',
+     h:'Who receives the request, how you check identity, and how quickly you reply.',
+     j:['IN','EU'], risk:'medium',
+     fix:'Name one owner for data requests, set a response time, and keep a simple log of each request.',
+     ref:{IN:'DPDP Act ss.11 to 14 (rights of the Data Principal)', EU:'GDPR Arts. 15 to 22 (rights of the data subject)'}},
+    {id:'contact', t:'Have you published a contact who answers data and privacy questions or complaints?',
+     h:'A grievance officer, data protection officer or a named person with an email.',
+     j:['IN','EU'], risk:'medium',
+     fix:'Publish a named contact and email for privacy questions, and make sure someone answers it.',
+     ref:{IN:'DPDP Act s.8(9) and s.8(10) (contact and grievance redressal)', EU:'GDPR Art. 13(1)(a) and (b), and Art. 37 where a DPO is required'}},
+    {id:'security', t:'Do you protect personal data with reasonable safeguards such as access control, encryption or masking, and access logs?',
+     h:'Shared passwords, open spreadsheets and unlocked drives are the usual gaps.',
+     j:['IN','EU'], risk:'high',
+     fix:'Give each person their own login, limit access to those who need it, encrypt devices and backups, and keep access logs.',
+     ref:{IN:'DPDP Act s.8(5) and DPDP Rules, Rule 6 (reasonable security safeguards)', EU:'GDPR Art. 32 (security of processing)'}},
+    {id:'breach', t:'Do you have a written plan to detect a data breach and notify the regulator and affected people?',
+     h:'Who decides, who informs whom, and within what time.',
+     j:['IN','EU'], risk:'high',
+     fix:'Write a one-page breach plan with owners and timelines. Both regimes expect prompt notice, with a 72-hour window for the regulator report.',
+     ref:{IN:'DPDP Act s.8(6) and DPDP Rules, Rule 7 (intimation of personal data breach)', EU:'GDPR Arts. 33 and 34 (notification within 72 hours where feasible)'}},
+    {id:'vendors', t:'Do you have written contracts with vendors that handle personal data for you?',
+     h:'Cloud storage, CRM, payroll, payments, SMS or email tools, outsourced call centres.',
+     j:['IN','EU'], risk:'high',
+     fix:'List your vendors that touch personal data and sign a data processing agreement with each one.',
+     ref:{IN:'DPDP Act s.8(2) (processing through a Data Processor under a valid contract)', EU:'GDPR Art. 28 (processors)'}},
+    {id:'retention', t:'Do you delete personal data once its purpose is served and you no longer need to keep it by law?',
+     h:'Old leads, past applicants, former staff and closed accounts often pile up.',
+     j:['IN','EU'], risk:'medium',
+     fix:'Set a retention period for each data type and schedule regular deletion.',
+     ref:{IN:'DPDP Act s.8(7) and DPDP Rules, Rule 8 (erasure)', EU:'GDPR Art. 5(1)(e) (storage limitation) and Art. 17'}},
+    {id:'staff', t:'Are staff who handle personal data trained, and is their access limited to what their job needs?',
+     h:'Front desk, sales, support and admin staff are the most common points of leakage.',
+     j:['IN','EU'], risk:'low',
+     fix:'Run a short yearly privacy briefing and review who has access to what.',
+     ref:{IN:'Supports DPDP Act s.8(5) (safeguards)', EU:'Supports GDPR Art. 32(4) and Art. 39'}},
+    {id:'kidsconsent', kids:true, t:'For children\'s data, do you obtain verifiable consent from a parent or guardian?',
+     h:'Ticking an "I am over 18" box is usually not enough.',
+     j:['IN','EU'], risk:'high',
+     fix:'Add a parent or guardian consent step that you can verify, and record it.',
+     ref:{IN:'DPDP Act s.9(1) and DPDP Rules, Rule 10', EU:'GDPR Art. 8 (conditions for a child\'s consent)'}},
+    {id:'kidstrack', kids:true, t:'Do you avoid tracking, behavioural monitoring and targeted advertising aimed at children?',
+     h:'Ad pixels and analytics profiles on pages children use.',
+     j:['IN'], risk:'high',
+     fix:'Remove tracking and targeted ads from any part of your service used by children.',
+     ref:{IN:'DPDP Act s.9(3)'}},
+    {id:'transfer', t:'If EU or UK personal data leaves the EU or UK, do you use an approved transfer route?',
+     h:'For example an adequacy decision or standard contractual clauses with the receiver. Answer Yes if data never leaves.',
+     j:['EU'], risk:'high',
+     fix:'Identify where EU and UK data goes and put standard contractual clauses or another approved mechanism in place.',
+     ref:{EU:'GDPR Chapter V, Arts. 44 to 49 (international transfers)'}},
+    {id:'rep', t:'If you are based outside the EU or UK but serve people there, have you appointed a local representative?',
+     h:'Answer Yes if you are based in the EU or UK, or only serve people there occasionally.',
+     j:['EU'], risk:'medium',
+     fix:'Appoint an EU and, if needed, a UK representative, and name them in your privacy notice.',
+     ref:{EU:'GDPR Art. 27 (representatives of controllers not established in the Union)'}},
+    {id:'dpia', t:'For high-risk processing, such as health data or large-scale monitoring, have you assessed the risks before starting?',
+     h:'Answer Yes if you do no high-risk processing.',
+     j:['EU'], risk:'medium',
+     fix:'Run a data protection impact assessment for high-risk activities and keep it on file.',
+     ref:{EU:'GDPR Art. 35 (data protection impact assessment)'}}
+  ];
+
+  var box = document.getElementById('questions');
+  function jur(){ return document.querySelector('input[name=jur]:checked').value; }
+  function kids(){ return document.querySelector('input[name=kids]:checked').value === 'yes'; }
+  function applies(q){
+    var J = jur(), want = J === 'BOTH' ? ['IN','EU'] : [J];
+    if (q.kids && !kids()) return false;
+    return q.j.some(function(x){ return want.indexOf(x) >= 0; });
+  }
+  var answers = {};
+
+  function render(){
+    box.innerHTML = '';
+    Q.filter(applies).forEach(function(q, i){
+      var d = document.createElement('fieldset'); d.className = 'q';
+      var lg = document.createElement('legend'); lg.className = 'qt';
+      lg.textContent = (i+1) + '. ' + q.t;
+      var h = document.createElement('p'); h.className = 'qh'; h.textContent = q.h;
+      var c = document.createElement('div'); c.className = 'choices';
+      [['yes','Yes'],['no','No'],['unsure','Not sure']].forEach(function(o){
+        var w = document.createElement('div'); w.className = 'choice';
+        var inp = document.createElement('input'); inp.type = 'radio'; inp.name = q.id; inp.id = q.id + '-' + o[0]; inp.value = o[0];
+        if (answers[q.id] === o[0]) inp.checked = true;
+        inp.addEventListener('change', function(){ answers[q.id] = o[0]; progress(); });
+        var l = document.createElement('label'); l.htmlFor = inp.id; l.textContent = o[1];
+        w.appendChild(inp); w.appendChild(l); c.appendChild(w);
+      });
+      d.appendChild(lg); d.appendChild(h); d.appendChild(c); box.appendChild(d);
+    });
+    progress();
+  }
+  function progress(){
+    var list = Q.filter(applies), done = list.filter(function(q){ return answers[q.id]; }).length;
+    document.getElementById('bar').style.width = (list.length ? done / list.length * 100 : 0) + '%';
+    document.getElementById('count').textContent = done + ' of ' + list.length + ' answered';
+  }
+  document.querySelectorAll('input[name=jur],input[name=kids]').forEach(function(r){ r.addEventListener('change', render); });
+
+  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+
+  document.getElementById('go').addEventListener('click', function(){
+    var list = Q.filter(applies), J = jur(), want = J === 'BOTH' ? ['IN','EU'] : [J];
+    var missing = list.filter(function(q){ return !answers[q.id]; });
+    if (missing.length){
+      var first = document.getElementById(missing[0].id + '-yes');
+      document.getElementById('count').textContent = 'Please answer all questions. ' + missing.length + ' left.';
+      first.focus(); return;
+    }
+    var order = {high:0, medium:1, low:2};
+    var gaps = list.filter(function(q){ return answers[q.id] !== 'yes'; })
+                   .sort(function(a,b){ return order[a.risk] - order[b.risk]; });
+    var score = Math.round((list.length - gaps.length) / list.length * 100);
+    var r = document.getElementById('result'); r.innerHTML = '';
+    r.appendChild(el('h2', '', 'Your gap report'));
+    var scope = want.map(function(x){ return x === 'IN' ? "India's DPDP Act" : 'EU and UK GDPR'; }).join(' and ');
+    r.appendChild(el('p', 'sub', 'Checked against ' + scope + ' on ' + new Date().toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'}) + '.'));
+    var s = el('div', 'score');
+    var b = el('div'); b.appendChild(el('div', 'big', score + '%')); b.appendChild(el('div', 'lbl', 'of applicable items in place'));
+    var c = el('div'); var highs = gaps.filter(function(g){ return g.risk === 'high'; }).length;
+    c.appendChild(el('div', 'big', String(gaps.length))); c.appendChild(el('div', 'lbl', 'gaps, ' + highs + ' high risk'));
+    s.appendChild(b); s.appendChild(c); r.appendChild(s);
+    if (!gaps.length){
+      r.appendChild(el('div', 'good', 'No gaps found in the items checked. Keep evidence of each control, and review again when your data or vendors change.'));
+    }
+    gaps.forEach(function(g){
+      var card = el('div', 'gap ' + g.risk);
+      var h3 = el('h3'); var tag = el('span', 'risk ' + g.risk, g.risk.charAt(0).toUpperCase() + g.risk.slice(1) + ' risk');
+      h3.appendChild(tag); h3.appendChild(document.createTextNode(g.t.replace(/\?$/, '') + (answers[g.id] === 'unsure' ? ' (not sure)' : '')));
+      card.appendChild(h3);
+      card.appendChild(el('p', '', 'What to do: ' + g.fix));
+      want.forEach(function(x){ if (g.ref[x]) card.appendChild(el('p', 'ref', (x === 'IN' ? 'India: ' : 'EU/UK: ') + g.ref[x])); });
+      r.appendChild(card);
+    });
+    var cta = el('div', 'cta');
+    cta.appendChild(el('h3', '', 'Want help closing these gaps?'));
+    cta.appendChild(el('p', '', 'Book a fixed-price readiness review. We go through your actual forms, vendors and systems, and give you a prioritised plan and draft notices. Small businesses only.'));
+    var mail = el('a', 'btn', 'Request a readiness review');
+    var summary = 'Readiness score: ' + score + '%. Gaps: ' + gaps.map(function(g){ return g.id; }).join(', ');
+    mail.href = 'mailto:rama@aievaluationlab.tech?subject=' + encodeURIComponent('Datavow readiness review') + '&body=' + encodeURIComponent('Hi,\n\nI used the Datavow check (' + scope + ').\n' + summary + '\n\nBusiness name:\nSector:\nNumber of staff:\n');
+    var pr = el('button', 'btn secondary', 'Print or save as PDF'); pr.type = 'button'; pr.style.marginLeft = '10px'; pr.style.color = '#fff'; pr.style.borderColor = '#5a6573';
+    pr.addEventListener('click', function(){ window.print(); });
+    cta.appendChild(mail); cta.appendChild(pr); r.appendChild(cta);
+    r.appendChild(el('p', 'note', 'This report is a readiness check, not legal advice. Nothing you entered was sent or stored.'));
+    r.style.display = 'block'; r.focus(); r.scrollIntoView();
+  });
+  document.getElementById('reset').addEventListener('click', function(){ answers = {}; document.getElementById('result').style.display = 'none'; render(); window.scrollTo(0, document.getElementById('check').offsetTop); });
+  render();
+})();
+</script>
+</body>
+</html>
