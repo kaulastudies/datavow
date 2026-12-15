@@ -192,6 +192,7 @@ section{padding:60px 0}
 .cform .agree input{width:auto;margin-top:3px}
 .cform .btn{justify-self:start}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.sent{margin:0;color:var(--ok);font-weight:500}
 .thanks{display:none;background:var(--ok-soft);color:var(--ok);border-bottom:1px solid var(--line)}
 .thanks .wrap{padding:16px 0}
 .thanks:target{display:block}
@@ -249,6 +250,17 @@ section{padding:60px 0}
 .uc dl{margin:0;display:grid;gap:4px}
 .uc dt{font-size:12px;font-weight:600;color:var(--faint);margin-top:8px}
 .uc dd{margin:0;font-size:14px;color:var(--muted)}
+
+.val-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.val{border-top:2px solid var(--ink);padding-top:16px}
+.val-n{font:600 14px var(--sans);color:var(--seal)}
+.val h3{font:600 20px/1.25 var(--serif);margin:6px 0 8px}
+.val p{margin:0;color:var(--muted);font-size:15px}
+.rm{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rm-col{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px}
+.rm-col.now{background:#fff;border-color:var(--ok)}
+.rm-col ul{margin:14px 0 0;padding-left:18px;display:grid;gap:8px;font-size:15px}
+.ln.info .st{color:#9aa6b4}.ln.info .tx{color:#9aa6b4}
 @media (max-width:960px){
   .hero .wrap{grid-template-columns:1fr}
   .who{grid-template-columns:1fr 1fr}
@@ -259,6 +271,8 @@ section{padding:60px 0}
   footer .wrap{grid-template-columns:1fr}
   .contact-grid{grid-template-columns:1fr}
   .why-grid{grid-template-columns:1fr}
+  .val-grid{grid-template-columns:1fr 1fr}
+  .rm{grid-template-columns:1fr}
   .uc-grid{grid-template-columns:1fr}
   .uc,.uc:nth-child(4),.uc:nth-child(5){grid-column:auto}
   .sim-body{grid-template-columns:1fr}
@@ -267,6 +281,7 @@ section{padding:60px 0}
   .console{min-height:280px}
 }
 @media (max-width:640px){
+  .val-grid{grid-template-columns:1fr}
   .top nav a:not(.btn){display:none}
   .timeline{grid-template-columns:1fr;gap:22px}
   .timeline:before{display:none}
@@ -278,7 +293,7 @@ section{padding:60px 0}
   .cform .two{grid-template-columns:1fr}
 }
 @media print{
-  #why,#demo,#contact,.thanks,.laws-strip,.top,.hero,#deadlines,#who,#pricing,#faq,footer,.side,.nav,.rep-cta,#check .sec-head{display:none!important}
+  #value,#roadmap,#why,#demo,#contact,.thanks,.laws-strip,.top,.hero,#deadlines,#who,#pricing,#faq,footer,.side,.nav,.rep-cta,#check .sec-head{display:none!important}
   body,#check{background:#fff}.app{border:0;display:block}.stage{padding:0}
 }
 </style>
@@ -296,6 +311,7 @@ section{padding:60px 0}
       <a href="#why">Why it matters</a>
       <a href="#who">Use cases</a>
       <a href="#pricing">Pricing</a>
+      <a href="#roadmap">Roadmap</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
       <a class="btn sm" href="#check">Free check</a>
@@ -452,6 +468,21 @@ section{padding:60px 0}
   </div>
 </section>
 
+<section id="value" class="band-white">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>What Datavow does for your business</h2>
+      <p>Compliance work usually stalls because nobody knows where to start. Datavow turns a long law into a short, ordered to-do list.</p>
+    </div>
+    <div class="val-grid">
+      <div class="val"><span class="val-n">01</span><h3>Know your exposure</h3><p>See which duties apply to you, which are missing, and which carry the highest penalties, in one page.</p></div>
+      <div class="val"><span class="val-n">02</span><h3>Fix the right things first</h3><p>Gaps are ranked by risk, so a small team spends its first hours on the breach plan and vendor contracts, not on paperwork that can wait.</p></div>
+      <div class="val"><span class="val-n">03</span><h3>Win and keep clients</h3><p>Answer privacy questionnaires with confidence and show customers, parents and patients that their data is handled properly.</p></div>
+      <div class="val"><span class="val-n">04</span><h3>Spend less on advice</h3><p>Arrive at a lawyer or consultant with your gaps already mapped, or use our fixed-price review instead of open-ended hours.</p></div>
+    </div>
+  </div>
+</section>
+
 <section id="check">
   <div class="wrap">
     <div class="sec-head">
@@ -516,42 +547,62 @@ section{padding:60px 0}
       </ul>
       <p class="fine-note">Prefer email? Write to <a href="mailto:hello@aievaluationlab.tech">hello@aievaluationlab.tech</a></p>
     </div>
-    <form class="cform" id="cform" action="https://formsubmit.co/hello@aievaluationlab.tech" method="POST">
-      <input type="hidden" name="_subject" value="New Datavow enquiry">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_next" value="https://datavow.tech/#thanks">
-      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <form class="cform" id="cform" action="https://forms.zohopublic.in/ramaaievalu1/form/DatavowEnquiry/formperma/avUs9qbgk2oGCNJDsP6Oi1ZOGfQgsxPGqfJajD52Psk/htmlRecords/submit" method="POST" accept-charset="UTF-8" enctype="multipart/form-data" target="zf_sink">
+      <input type="hidden" name="zf_referrer_name" value="">
+      <input type="hidden" name="zf_redirect_url" value="">
+      <input type="hidden" name="zc_gad" value="">
+      <input type="hidden" name="Name_First" id="zf_first">
+      <input type="hidden" name="Name_Last" id="zf_last">
+      <input type="hidden" name="Email" id="zf_email">
+      <input type="hidden" name="MultiLine" id="zf_msg">
+      <input type="text" name="website_url" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="two">
-        <label>Your name<input name="name" required autocomplete="name"></label>
-        <label>Work email<input name="email" type="email" required autocomplete="email"></label>
+        <label>Your name<input id="f_name" required autocomplete="name"></label>
+        <label>Work email<input id="f_email" type="email" required autocomplete="email"></label>
       </div>
       <div class="two">
-        <label>Business name<input name="business" autocomplete="organization"></label>
+        <label>Business name<input id="f_biz" autocomplete="organization"></label>
         <label>Type of business
-          <select name="sector"><option value="">Choose one</option><option>Clinic, hospital or lab</option><option>School or coaching</option><option>Online store or D2C</option><option>SaaS or tech company</option><option>Agency or services</option><option>Other</option></select>
+          <select id="f_sector" name="sector"><option value="">Choose one</option><option>Clinic, hospital or lab</option><option>School or coaching</option><option>Online store or D2C</option><option>SaaS or tech company</option><option>Agency or services</option><option>Other</option></select>
         </label>
       </div>
       <div class="two">
         <label>Where you operate
-          <select name="region"><option>India</option><option>EU or UK</option><option>India and EU/UK</option><option>Other</option></select>
+          <select id="f_region" name="region"><option>India</option><option>EU or UK</option><option>India and EU/UK</option><option>Other</option></select>
         </label>
         <label>What you need
-          <select name="need"><option>Readiness review</option><option>Yearly plan</option><option>A question about the check</option><option>Partnership (CA, CS or consultant)</option></select>
+          <select id="f_need" name="need"><option>Readiness review</option><option>Yearly plan</option><option>A question about the check</option><option>Partnership (CA, CS or consultant)</option></select>
         </label>
       </div>
-      <label>Message<textarea name="message" id="cmsg" rows="5" placeholder="A few lines about your data, systems or the gaps you found."></textarea></label>
+      <label>Message<textarea id="cmsg" rows="5" placeholder="A few lines about your data, systems or the gaps you found."></textarea></label>
       <label class="agree"><input type="checkbox" required> I agree that Datavow may use these details only to reply to this enquiry.</label>
-      <button class="btn" type="submit">Send message</button>
-      <p class="fine-note">Your message is delivered to our inbox by FormSubmit, an email delivery service. Check results appear here only if you click "Get help" on your report, and you can edit them before sending.</p>
+      <button class="btn" type="submit" id="f_send">Send message</button>
+      <p class="sent" id="f_sent" role="status" hidden>Thanks, your message is on its way. We'll reply within two working days.</p>
+      <p class="fine-note">Messages are stored in our Zoho Forms account and used only to reply to you. Check results appear here only if you click "Get help" on your report, and you can edit them before sending.</p>
+    <iframe name="zf_sink" title="Form submission" hidden></iframe>
     </form>
   </div>
 </section>
-<div id="thanks" class="thanks" role="status"><div class="wrap"><b>Thanks, your message is on its way.</b> We'll reply within two working days. <a href="#top">Back to top</a></div></div>
+
+<section id="roadmap" class="band-white">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Where Datavow is going</h2>
+      <p>Today's check is the first step. These are the features we are building next, in order.</p>
+    </div>
+    <div class="rm">
+      <div class="rm-col now"><div class="rm-h"><span class="pill ok">Live now</span></div><ul><li>Readiness check for DPDP and EU/UK GDPR</li><li>Risk-ranked gap report with rule references</li><li>Printable report and fixed-price reviews</li></ul></div>
+      <div class="rm-col"><div class="rm-h"><span class="pill medium">Next</span></div><ul><li>Saved reports and progress tracking for teams</li><li>Draft privacy notice and consent wording from your answers</li><li>Vendor contract tracker</li><li>Check available in Hindi and Telugu</li></ul></div>
+      <div class="rm-col"><div class="rm-h"><span class="pill low">Later</span></div><ul><li>Dashboard for accountants managing many clients</li><li>Evidence folder for audits and client questionnaires</li><li>US state privacy laws and EU AI Act duties</li></ul></div>
+    </div>
+  </div>
+</section>
 
 <section id="faq">
   <div class="wrap">
     <div class="sec-head"><h2>Questions</h2></div>
     <div class="faq">
+      <details><summary>Where do the questions come from?</summary><p>Each item is written from the official texts: the <a href="https://www.indiacode.nic.in/handle/123456789/22037" rel="noopener">DPDP Act, 2023</a>, the <a href="https://www.meity.gov.in/" rel="noopener">DPDP Rules, 2025 (MeitY)</a>, the <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" rel="noopener">EU GDPR</a> and the <a href="https://www.legislation.gov.uk/eur/2016/679/contents" rel="noopener">UK GDPR</a>. Every gap in your report names the section or article it comes from.</p></details>
       <details><summary>Is this legal advice?</summary><p>No. Datavow is a readiness check. It summarises duties in the DPDP Act 2023, the DPDP Rules 2025 and the GDPR so you know where to focus. Confirm important decisions with a qualified professional.</p></details>
       <details><summary>Do you store my answers?</summary><p>No. The check runs entirely in your browser. Nothing reaches us unless you choose to email us for a review.</p></details>
       <details><summary>Does DPDP apply to a small business?</summary><p>The Act covers digital personal data processed in India, and processing outside India connected with offering goods or services to people in India. There is no general size exemption, so small businesses holding customer or staff data are usually covered.</p></details>
@@ -693,8 +744,8 @@ section{padding:60px 0}
     m.addEventListener('click', function(){
       var t = document.getElementById('cmsg');
       t.value = 'I used the Datavow check (' + scope + '). Score ' + score + '%, ' + gaps.length + ' gaps:\n' + gaps.map(function(g){ return '- ' + g.g; }).join('\n') + '\n\nWhat I need help with: ';
-      var r = document.querySelector('#cform select[name=region]'); r.value = W.length === 2 ? 'India and EU/UK' : (W[0] === 'IN' ? 'India' : 'EU or UK');
-      document.querySelector('#cform select[name=need]').value = 'Readiness review';
+      var r = document.querySelector('#cform #f_region'); r.value = W.length === 2 ? 'India and EU/UK' : (W[0] === 'IN' ? 'India' : 'EU or UK');
+      document.querySelector('#cform #f_need').value = 'Readiness review';
     });
     var pr = el('button', 'btn ghost', 'Print or save as PDF'); pr.type = 'button'; pr.addEventListener('click', function(){ window.print(); });
     var again = el('button', 'btn ghost', 'Start over'); again.type = 'button'; again.addEventListener('click', function(){ fresh(); render(true); });
@@ -712,7 +763,7 @@ section{padding:60px 0}
     else if (S.step === 'q') map = {'y':0,'n':1,'u':2};
     if (k in map){ var bs = stage.querySelectorAll('.opt'); if (bs[map[k]]){ e.preventDefault(); bs[map[k]].click(); } }
   });
-  document.querySelectorAll('[data-need]').forEach(function(a){ a.addEventListener('click', function(){ document.querySelector('#cform select[name=need]').value = a.dataset.need; }); });
+  document.querySelectorAll('[data-need]').forEach(function(a){ a.addEventListener('click', function(){ document.querySelector('#cform #f_need').value = a.dataset.need; }); });
 
   // ---- simulator ----
   var P = {
@@ -733,6 +784,7 @@ section{padding:60px 0}
     ring.style.strokeDashoffset = 226; sc.textContent = '0%'; sub.textContent = 'checking\u2026';
     var ok = 0, i = 0;
     function step(){
+      if (i === 0 && !lines.children.length){ var hd = el('li', 'ln info'); hd.appendChild(el('span', 'st', '\u203a')); hd.appendChild(el('span', 'tx', 'Loading ' + L.length + ' checks for ' + (pr.jur === 'BOTH' ? 'DPDP and GDPR' : pr.jur === 'IN' ? 'DPDP' : 'GDPR') + '\u2026')); lines.appendChild(hd); simTimer = setTimeout(step, reduce ? 0 : 700); return; }
       if (i >= L.length){ finish(); return; }
       var q = L[i], v = pr.a[q.id] || 'no', li = el('li', 'ln ' + (v === 'yes' ? 'pass' : v === 'unsure' ? 'warn' : 'fail'));
       li.appendChild(el('span', 'st', v === 'yes' ? '\u2713' : v === 'unsure' ? '?' : '\u2715'));
@@ -742,7 +794,7 @@ section{padding:60px 0}
       lines.appendChild(li); lines.scrollTop = lines.scrollHeight;
       if (v === 'yes') ok++;
       var pct = Math.round(ok / L.length * 100); sc.textContent = pct + '%'; ring.style.strokeDashoffset = 226 - 226 * ok / L.length;
-      i++; simTimer = setTimeout(step, reduce ? 0 : 260);
+      i++; simTimer = setTimeout(step, reduce ? 0 : 700);
     }
     function finish(){
       var order = {high:0, medium:1, low:2};
@@ -774,6 +826,25 @@ section{padding:60px 0}
   if ('IntersectionObserver' in window){
     new IntersectionObserver(function(es, ob){ es.forEach(function(e){ if (e.isIntersecting && !started){ started = true; runSim('clinic'); ob.disconnect(); } }); }, {threshold:.35}).observe(document.getElementById('demo'));
   } else { runSim('clinic'); }
+
+  // ---- contact form: map our fields to Zoho Forms ----
+  var cf = document.getElementById('cform'), sentOnce = false;
+  cf.addEventListener('submit', function(e){
+    if (cf.querySelector('[name=website_url]').value){ e.preventDefault(); return; }
+    var n = document.getElementById('f_name').value.trim().split(/\s+/);
+    document.getElementById('zf_first').value = n.shift() || '';
+    document.getElementById('zf_last').value = n.join(' ') || '-';
+    document.getElementById('zf_email').value = document.getElementById('f_email').value.trim();
+    document.getElementById('zf_msg').value = 'Business: ' + (document.getElementById('f_biz').value || '-') + '\nType: ' + (document.getElementById('f_sector').value || '-') + '\nRegion: ' + document.getElementById('f_region').value + '\nNeed: ' + document.getElementById('f_need').value + '\n\n' + document.getElementById('cmsg').value;
+    sentOnce = true;
+    var b = document.getElementById('f_send'); b.disabled = true; b.textContent = 'Sending\u2026';
+  });
+  document.querySelector('iframe[name=zf_sink]').addEventListener('load', function(){
+    if (!sentOnce) return;
+    var b = document.getElementById('f_send'); b.textContent = 'Sent'; 
+    document.getElementById('f_sent').hidden = false; cf.reset();
+    setTimeout(function(){ b.disabled = false; b.textContent = 'Send message'; }, 4000);
+  });
   fresh(); render(false);
 })();
 </script>
