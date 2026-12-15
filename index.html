@@ -158,6 +158,25 @@ details p{margin:10px 0 0;color:var(--muted);font-size:15px}
 footer{padding:40px 0 56px;color:var(--muted);font-size:14px}
 footer .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:28px}
 footer p{margin:0 0 8px;max-width:70ch}
+
+.hero{position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0 0 0 50%;background-image:radial-gradient(#c9d0d9 1px,transparent 1px);background-size:18px 18px;opacity:.55;mask-image:linear-gradient(90deg,transparent,#000 30%,#000 80%,transparent);pointer-events:none}
+.hero .wrap{position:relative}
+.stage-art{position:relative;padding:28px 0 34px}
+.float{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:500;box-shadow:0 10px 24px -16px rgba(23,32,43,.35)}
+.float i{width:8px;height:8px;border-radius:50%;background:var(--seal)}
+.float.f1{top:0;right:18px}
+.float.f2{bottom:4px;left:-14px}
+.float.f2 i{background:var(--ok)}
+.laws-strip{border-top:1px solid var(--line);background:#fff}
+.laws-strip .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;min-height:58px;font-size:14px;color:var(--muted)}
+.laws-strip b{color:var(--ink);font-weight:600;font-family:var(--serif);font-size:17px}
+.laws-strip .soon{margin-left:auto;font-size:13px}
+#deadlines{border-top:0}
+section{padding:60px 0}
+.stage{min-height:420px}
+.gap h5{line-height:1.4}
+@media (max-width:640px){.float{display:none}.laws-strip .soon{margin-left:0}}
 @media (max-width:960px){
   .hero .wrap{grid-template-columns:1fr}
   .who{grid-template-columns:1fr 1fr}
@@ -213,7 +232,7 @@ footer p{margin:0 0 8px;max-width:70ch}
       </div>
       <p class="fine">Five minutes. Runs in your browser; nothing you enter is sent or stored.</p>
     </div>
-    <figure class="sample" aria-label="Example gap report for a 20-bed clinic">
+    <div class="stage-art"><span class="float f1"><i></i>Breach report to regulator: 72 hours</span><span class="float f2"><i></i>Nothing leaves your browser</span><figure class="sample" aria-label="Example gap report for a 20-bed clinic">
       <div class="sample-head"><span><b>Gap report</b> · example: 20-bed clinic with India and EU patients</span><span class="pill ok">Sample</span></div>
       <div class="sample-body">
         <div class="meter">
@@ -229,15 +248,16 @@ footer p{margin:0 0 8px;max-width:70ch}
         <div class="row"><span class="pill medium">Medium</span><span class="t">Consent form not offered in Telugu or Hindi<br><span class="r">DPDP s.5(3)</span></span></div>
       </div>
       <div class="sample-foot">Illustrative example. Your report is built from your own answers.</div>
-    </figure>
+    </figure></div>
   </div>
 </section>
 
+<div class="laws-strip"><div class="wrap"><span>Checks against</span><b>DPDP Act 2023</b><b>DPDP Rules 2025</b><b>EU GDPR</b><b>UK GDPR</b><span class="soon">Next: US state laws · EU AI Act</span></div></div>
 <section id="deadlines" class="band-white">
   <div class="wrap">
     <div class="sec-head">
       <h2>India's privacy law arrives in three steps. The big one is next.</h2>
-      <p>The DPDP Rules were notified on 13 November 2025 and phase in over 18 months. Most duties for ordinary businesses, such as notices, consent, security, breach reporting and erasure, start on 13 May 2027. GDPR already applies to anyone serving people in the EU or UK.</p>
+      <p>The DPDP Rules phase in over 18 months. Most duties for ordinary businesses start on 13 May 2027. GDPR already applies to anyone serving people in the EU or UK.</p>
     </div>
     <div class="timeline">
       <div class="tl done"><div class="dot"></div><div class="when">13 Nov 2025</div><div class="what">Rules notified and the Data Protection Board set up.</div><span class="pill low tag">Done</span></div>
@@ -256,7 +276,7 @@ footer p{margin:0 0 8px;max-width:70ch}
   <div class="wrap">
     <div class="sec-head">
       <h2>Built for teams without a legal department.</h2>
-      <p>Large companies hire law firms. Clinics, schools, shops and startups hold sensitive data too, and face the same rules.</p>
+      <p>Law firms are built for large companies. Datavow is built for the rest.</p>
     </div>
     <div class="who">
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></div><h3>Clinics and labs</h3><p>Patient records, reports and billing data shared with labs, insurers and software vendors.</p><div class="eg">Typical gap: no breach plan, no vendor contracts</div></div>
@@ -327,8 +347,6 @@ footer p{margin:0 0 8px;max-width:70ch}
       <details><summary>Do you store my answers?</summary><p>No. The check runs entirely in your browser. Nothing reaches us unless you choose to email us for a review.</p></details>
       <details><summary>Does DPDP apply to a small business?</summary><p>The Act covers digital personal data processed in India, and processing outside India connected with offering goods or services to people in India. There is no general size exemption, so small businesses holding customer or staff data are usually covered.</p></details>
       <details><summary>Why include GDPR?</summary><p>Many Indian businesses serve customers or clients in the EU or UK, where GDPR already applies. One set of answers shows you both, so you don't fix the same thing twice.</p></details>
-      <details><summary>What's coming next?</summary><p>US state privacy laws, starting with California, and AI transparency duties under the EU AI Act. We add a law only once each question is checked against its official text.</p></details>
-      <details><summary>How long does a review take?</summary><p>We agree scope and price after a short call, based on your forms, systems and vendor list. Small teams usually need only a handful of working sessions.</p></details>
     </div>
   </div>
 </section>
@@ -355,23 +373,23 @@ footer p{margin:0 0 8px;max-width:70ch}
   document.getElementById('days').textContent = d > 0 ? d : '0';
 
   var Q = [
-    {id:'map', t:'Do you keep a written list of the personal data you collect, why, and where it is stored?', h:'Names, phone numbers, emails, health or payment details, IDs, staff records.', j:['IN','EU'], risk:'high', fix:'List every type of personal data, its purpose, where it lives and who can see it. Every other duty depends on this.', ref:{IN:'Underpins DPDP Act s.5 (notice) and s.8 (Data Fiduciary obligations)', EU:'GDPR Art. 30 (records of processing) and Art. 5(2) (accountability)'}},
-    {id:'notice', t:'Before or when you collect data, do you give people a clear notice of what you collect, why, and how to use their rights?', h:'For example a short privacy notice on your form, app or website.', j:['IN','EU'], risk:'high', fix:'Publish a plain-language notice listing the data, the purpose, how to withdraw consent and how to complain.', ref:{IN:'DPDP Act s.5 and DPDP Rules, Rule 3', EU:'GDPR Arts. 12 to 14'}},
-    {id:'lang', t:'Can you give your notice in English or a language in the Eighth Schedule of the Constitution if someone asks?', h:'For example Hindi, Telugu, Tamil, Bengali or Marathi.', j:['IN'], risk:'medium', fix:'Prepare your notice in the main local languages of the people you serve.', ref:{IN:'DPDP Act s.5(3)'}},
-    {id:'consent', t:'When you rely on consent, is it opt-in and limited to what you need for the stated purpose?', h:'No pre-ticked boxes, and not bundled into your terms of service.', j:['IN','EU'], risk:'high', fix:'Use unticked opt-in boxes per purpose, collect only what that purpose needs, and record when consent was given.', ref:{IN:'DPDP Act s.6(1) and s.7 (legitimate uses)', EU:'GDPR Arts. 6 and 7'}},
-    {id:'withdraw', t:'Can people withdraw consent as easily as they gave it?', h:'If they ticked a box online, they should be able to undo it online.', j:['IN','EU'], risk:'medium', fix:'Add a simple withdraw option where consent was given, and stop processing once it is used.', ref:{IN:'DPDP Act s.6(4)', EU:'GDPR Art. 7(3)'}},
-    {id:'rights', t:'Do you have a process to answer requests to see, correct or delete someone\'s data?', h:'Who receives the request, how you check identity, how quickly you reply.', j:['IN','EU'], risk:'medium', fix:'Name one owner for data requests, set a response time, and log each request.', ref:{IN:'DPDP Act ss.11 to 14', EU:'GDPR Arts. 15 to 22'}},
-    {id:'contact', t:'Have you published a contact who answers privacy questions and complaints?', h:'A grievance officer, data protection officer or a named person with an email.', j:['IN','EU'], risk:'medium', fix:'Publish a named contact and email for privacy questions, and make sure someone answers it.', ref:{IN:'DPDP Act s.8(9) and s.8(10)', EU:'GDPR Art. 13(1)(a) and (b); Art. 37 where a DPO is required'}},
-    {id:'security', t:'Do you protect personal data with access control, encryption or masking, and access logs?', h:'Shared passwords, open spreadsheets and unlocked drives are the usual gaps.', j:['IN','EU'], risk:'high', fix:'Give each person their own login, limit access to those who need it, encrypt devices and backups, keep access logs.', ref:{IN:'DPDP Act s.8(5) and DPDP Rules, Rule 6', EU:'GDPR Art. 32'}},
-    {id:'breach', t:'Do you have a written plan to detect a breach and notify the regulator and affected people?', h:'Who decides, who informs whom, and within what time.', j:['IN','EU'], risk:'high', fix:'Write a one-page breach plan with owners and timelines. Both regimes expect prompt notice, with a 72-hour window for the regulator report.', ref:{IN:'DPDP Act s.8(6) and DPDP Rules, Rule 7', EU:'GDPR Arts. 33 and 34'}},
-    {id:'vendors', t:'Do you have written contracts with vendors that handle personal data for you?', h:'Cloud storage, CRM, payroll, payments, SMS or email tools, outsourced call centres.', j:['IN','EU'], risk:'high', fix:'List vendors that touch personal data and sign a data processing agreement with each.', ref:{IN:'DPDP Act s.8(2)', EU:'GDPR Art. 28'}},
-    {id:'retention', t:'Do you delete personal data once its purpose is served and the law no longer requires it?', h:'Old leads, past applicants, former staff and closed accounts pile up.', j:['IN','EU'], risk:'medium', fix:'Set a retention period for each data type and schedule regular deletion.', ref:{IN:'DPDP Act s.8(7) and DPDP Rules, Rule 8', EU:'GDPR Art. 5(1)(e) and Art. 17'}},
-    {id:'staff', t:'Are staff who handle personal data trained, with access limited to what their job needs?', h:'Front desk, sales, support and admin are the most common leak points.', j:['IN','EU'], risk:'low', fix:'Run a short yearly privacy briefing and review who has access to what.', ref:{IN:'Supports DPDP Act s.8(5)', EU:'Supports GDPR Art. 32(4) and Art. 39'}},
-    {id:'kidsconsent', kids:true, t:'For children\'s data, do you obtain verifiable consent from a parent or guardian?', h:'Ticking an "I am over 18" box is usually not enough.', j:['IN','EU'], risk:'high', fix:'Add a parent or guardian consent step you can verify, and record it.', ref:{IN:'DPDP Act s.9(1) and DPDP Rules, Rule 10', EU:'GDPR Art. 8'}},
-    {id:'kidstrack', kids:true, t:'Do you avoid tracking, behavioural monitoring and targeted ads aimed at children?', h:'Ad pixels and analytics profiles on pages children use.', j:['IN'], risk:'high', fix:'Remove tracking and targeted ads from any part of your service children use.', ref:{IN:'DPDP Act s.9(3)'}},
-    {id:'transfer', t:'If EU or UK personal data leaves the EU or UK, do you use an approved transfer route?', h:'An adequacy decision or standard contractual clauses. Answer Yes if data never leaves.', j:['EU'], risk:'high', fix:'Map where EU and UK data goes and put standard contractual clauses or another approved mechanism in place.', ref:{EU:'GDPR Chapter V, Arts. 44 to 49'}},
-    {id:'rep', t:'If you are outside the EU or UK but serve people there, have you appointed a local representative?', h:'Answer Yes if you are based in the EU or UK, or only serve people there occasionally.', j:['EU'], risk:'medium', fix:'Appoint an EU and, if needed, UK representative, and name them in your notice.', ref:{EU:'GDPR Art. 27'}},
-    {id:'dpia', t:'For high-risk processing, such as health data or large-scale monitoring, did you assess the risks first?', h:'Answer Yes if you do no high-risk processing.', j:['EU'], risk:'medium', fix:'Run a data protection impact assessment for high-risk activities and keep it on file.', ref:{EU:'GDPR Art. 35'}}
+    {id:'map', g:'No written list of the personal data you hold', t:'Do you keep a written list of the personal data you collect, why, and where it is stored?', h:'Names, phone numbers, emails, health or payment details, IDs, staff records.', j:['IN','EU'], risk:'high', fix:'List every type of personal data, its purpose, where it lives and who can see it. Every other duty depends on this.', ref:{IN:'Underpins DPDP Act s.5 (notice) and s.8 (Data Fiduciary obligations)', EU:'GDPR Art. 30 (records of processing) and Art. 5(2) (accountability)'}},
+    {id:'notice', g:'No clear privacy notice at the point of collection', t:'Before or when you collect data, do you give people a clear notice of what you collect, why, and how to use their rights?', h:'For example a short privacy notice on your form, app or website.', j:['IN','EU'], risk:'high', fix:'Publish a plain-language notice listing the data, the purpose, how to withdraw consent and how to complain.', ref:{IN:'DPDP Act s.5 and DPDP Rules, Rule 3', EU:'GDPR Arts. 12 to 14'}},
+    {id:'lang', g:'Notice not available in local languages', t:'Can you give your notice in English or a language in the Eighth Schedule of the Constitution if someone asks?', h:'For example Hindi, Telugu, Tamil, Bengali or Marathi.', j:['IN'], risk:'medium', fix:'Prepare your notice in the main local languages of the people you serve.', ref:{IN:'DPDP Act s.5(3)'}},
+    {id:'consent', g:'Consent is not clearly opt-in and purpose-limited', t:'When you rely on consent, is it opt-in and limited to what you need for the stated purpose?', h:'No pre-ticked boxes, and not bundled into your terms of service.', j:['IN','EU'], risk:'high', fix:'Use unticked opt-in boxes per purpose, collect only what that purpose needs, and record when consent was given.', ref:{IN:'DPDP Act s.6(1) and s.7 (legitimate uses)', EU:'GDPR Arts. 6 and 7'}},
+    {id:'withdraw', g:'Withdrawing consent is harder than giving it', t:'Can people withdraw consent as easily as they gave it?', h:'If they ticked a box online, they should be able to undo it online.', j:['IN','EU'], risk:'medium', fix:'Add a simple withdraw option where consent was given, and stop processing once it is used.', ref:{IN:'DPDP Act s.6(4)', EU:'GDPR Art. 7(3)'}},
+    {id:'rights', g:'No process for access, correction or deletion requests', t:'Do you have a process to answer requests to see, correct or delete someone\'s data?', h:'Who receives the request, how you check identity, how quickly you reply.', j:['IN','EU'], risk:'medium', fix:'Name one owner for data requests, set a response time, and log each request.', ref:{IN:'DPDP Act ss.11 to 14', EU:'GDPR Arts. 15 to 22'}},
+    {id:'contact', g:'No published privacy contact', t:'Have you published a contact who answers privacy questions and complaints?', h:'A grievance officer, data protection officer or a named person with an email.', j:['IN','EU'], risk:'medium', fix:'Publish a named contact and email for privacy questions, and make sure someone answers it.', ref:{IN:'DPDP Act s.8(9) and s.8(10)', EU:'GDPR Art. 13(1)(a) and (b); Art. 37 where a DPO is required'}},
+    {id:'security', g:'Weak safeguards: shared logins, no encryption or access logs', t:'Do you protect personal data with access control, encryption or masking, and access logs?', h:'Shared passwords, open spreadsheets and unlocked drives are the usual gaps.', j:['IN','EU'], risk:'high', fix:'Give each person their own login, limit access to those who need it, encrypt devices and backups, keep access logs.', ref:{IN:'DPDP Act s.8(5) and DPDP Rules, Rule 6', EU:'GDPR Art. 32'}},
+    {id:'breach', g:'No written breach plan', t:'Do you have a written plan to detect a breach and notify the regulator and affected people?', h:'Who decides, who informs whom, and within what time.', j:['IN','EU'], risk:'high', fix:'Write a one-page breach plan with owners and timelines. Both regimes expect prompt notice, with a 72-hour window for the regulator report.', ref:{IN:'DPDP Act s.8(6) and DPDP Rules, Rule 7', EU:'GDPR Arts. 33 and 34'}},
+    {id:'vendors', g:'Vendors handle personal data without a data contract', t:'Do you have written contracts with vendors that handle personal data for you?', h:'Cloud storage, CRM, payroll, payments, SMS or email tools, outsourced call centres.', j:['IN','EU'], risk:'high', fix:'List vendors that touch personal data and sign a data processing agreement with each.', ref:{IN:'DPDP Act s.8(2)', EU:'GDPR Art. 28'}},
+    {id:'retention', g:'Old personal data is kept after its purpose ends', t:'Do you delete personal data once its purpose is served and the law no longer requires it?', h:'Old leads, past applicants, former staff and closed accounts pile up.', j:['IN','EU'], risk:'medium', fix:'Set a retention period for each data type and schedule regular deletion.', ref:{IN:'DPDP Act s.8(7) and DPDP Rules, Rule 8', EU:'GDPR Art. 5(1)(e) and Art. 17'}},
+    {id:'staff', g:'Staff not trained, access not limited by role', t:'Are staff who handle personal data trained, with access limited to what their job needs?', h:'Front desk, sales, support and admin are the most common leak points.', j:['IN','EU'], risk:'low', fix:'Run a short yearly privacy briefing and review who has access to what.', ref:{IN:'Supports DPDP Act s.8(5)', EU:'Supports GDPR Art. 32(4) and Art. 39'}},
+    {id:'kidsconsent', g:'No verifiable parental consent for children', kids:true, t:'For children\'s data, do you obtain verifiable consent from a parent or guardian?', h:'Ticking an "I am over 18" box is usually not enough.', j:['IN','EU'], risk:'high', fix:'Add a parent or guardian consent step you can verify, and record it.', ref:{IN:'DPDP Act s.9(1) and DPDP Rules, Rule 10', EU:'GDPR Art. 8'}},
+    {id:'kidstrack', g:'Tracking or targeted ads reach children', kids:true, t:'Do you avoid tracking, behavioural monitoring and targeted ads aimed at children?', h:'Ad pixels and analytics profiles on pages children use.', j:['IN'], risk:'high', fix:'Remove tracking and targeted ads from any part of your service children use.', ref:{IN:'DPDP Act s.9(3)'}},
+    {id:'transfer', g:'EU/UK data leaves without an approved transfer route', t:'If EU or UK personal data leaves the EU or UK, do you use an approved transfer route?', h:'An adequacy decision or standard contractual clauses. Answer Yes if data never leaves.', j:['EU'], risk:'high', fix:'Map where EU and UK data goes and put standard contractual clauses or another approved mechanism in place.', ref:{EU:'GDPR Chapter V, Arts. 44 to 49'}},
+    {id:'rep', g:'No EU/UK representative appointed', t:'If you are outside the EU or UK but serve people there, have you appointed a local representative?', h:'Answer Yes if you are based in the EU or UK, or only serve people there occasionally.', j:['EU'], risk:'medium', fix:'Appoint an EU and, if needed, UK representative, and name them in your notice.', ref:{EU:'GDPR Art. 27'}},
+    {id:'dpia', g:'No risk assessment for high-risk processing', t:'For high-risk processing, such as health data or large-scale monitoring, did you assess the risks first?', h:'Answer Yes if you do no high-risk processing.', j:['EU'], risk:'medium', fix:'Run a data protection impact assessment for high-risk activities and keep it on file.', ref:{EU:'GDPR Art. 35'}}
   ];
 
   var S, stage = document.getElementById('stage');
@@ -455,7 +473,7 @@ footer p{margin:0 0 8px;max-width:70ch}
     gaps.forEach(function(g){
       var c = el('div', 'gap ' + g.risk), h = el('h5');
       h.appendChild(el('span', 'pill ' + g.risk, g.risk.charAt(0).toUpperCase() + g.risk.slice(1)));
-      h.appendChild(el('span', '', g.t.replace(/\?$/, '') + (S.a[g.id] === 'unsure' ? ' (not sure)' : '')));
+      h.appendChild(el('span', '', g.g + (S.a[g.id] === 'unsure' ? ' (you weren\'t sure)' : '')));
       c.appendChild(h); c.appendChild(el('p', '', 'Fix: ' + g.fix));
       W.forEach(function(x){ if (g.ref[x]) c.appendChild(el('p', 'ref', (x === 'IN' ? 'India: ' : 'EU/UK: ') + g.ref[x])); });
       stage.appendChild(c);
