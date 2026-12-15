@@ -184,6 +184,7 @@ section{padding:60px 0}
 .assure li:before{content:"";width:18px;height:18px;border-radius:50%;flex:none;background:var(--ok-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-5' stroke='%231d6a49' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/18px no-repeat}
 .fine-note{font-size:13px;color:var(--faint)}
 .cform{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:26px;display:grid;gap:14px}
+.zwrap{background:#fff;padding:10px}
 .cform .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .cform label{display:grid;gap:6px;font-size:14px;font-weight:500}
 .cform input,.cform select,.cform textarea{font:400 15px var(--sans);color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 12px;width:100%}
@@ -547,40 +548,10 @@ section{padding:60px 0}
       </ul>
       <p class="fine-note">Prefer email? Write to <a href="mailto:hello@aievaluationlab.tech">hello@aievaluationlab.tech</a></p>
     </div>
-    <form class="cform" id="cform" action="https://forms.zohopublic.in/ramaaievalu1/form/DatavowEnquiry/formperma/avUs9qbgk2oGCNJDsP6Oi1ZOGfQgsxPGqfJajD52Psk/htmlRecords/submit" method="POST" accept-charset="UTF-8" enctype="multipart/form-data" target="zf_sink">
-      <input type="hidden" name="zf_referrer_name" value="">
-      <input type="hidden" name="zf_redirect_url" value="">
-      <input type="hidden" name="zc_gad" value="">
-      <input type="hidden" name="Name_First" id="zf_first">
-      <input type="hidden" name="Name_Last" id="zf_last">
-      <input type="hidden" name="Email" id="zf_email">
-      <input type="hidden" name="MultiLine" id="zf_msg">
-      <input type="text" name="website_url" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div class="two">
-        <label>Your name<input id="f_name" required autocomplete="name"></label>
-        <label>Work email<input id="f_email" type="email" required autocomplete="email"></label>
-      </div>
-      <div class="two">
-        <label>Business name<input id="f_biz" autocomplete="organization"></label>
-        <label>Type of business
-          <select id="f_sector" name="sector"><option value="">Choose one</option><option>Clinic, hospital or lab</option><option>School or coaching</option><option>Online store or D2C</option><option>SaaS or tech company</option><option>Agency or services</option><option>Other</option></select>
-        </label>
-      </div>
-      <div class="two">
-        <label>Where you operate
-          <select id="f_region" name="region"><option>India</option><option>EU or UK</option><option>India and EU/UK</option><option>Other</option></select>
-        </label>
-        <label>What you need
-          <select id="f_need" name="need"><option>Readiness review</option><option>Yearly plan</option><option>A question about the check</option><option>Partnership (CA, CS or consultant)</option></select>
-        </label>
-      </div>
-      <label>Message<textarea id="cmsg" rows="5" placeholder="A few lines about your data, systems or the gaps you found."></textarea></label>
-      <label class="agree"><input type="checkbox" required> I agree that Datavow may use these details only to reply to this enquiry.</label>
-      <button class="btn" type="submit" id="f_send">Send message</button>
-      <p class="sent" id="f_sent" role="status" hidden>Thanks, your message is on its way. We'll reply within two working days.</p>
-      <p class="fine-note">Messages are stored in our Zoho Forms account and used only to reply to you. Check results appear here only if you click "Get help" on your report, and you can edit them before sending.</p>
-    <iframe name="zf_sink" title="Form submission" hidden></iframe>
-    </form>
+    <div class="cform zwrap">
+      <iframe id="zf_frame" title="Datavow enquiry form" src="https://forms.zohopublic.in/ramaaievalu1/form/DatavowEnquiry/formperma/avUs9qbgk2oGCNJDsP6Oi1ZOGfQgsxPGqfJajD52Psk" loading="lazy" style="width:100%;height:560px;border:0;display:block"></iframe>
+      <p class="fine-note" style="padding:0 6px">Messages are stored in our Zoho Forms account and used only to reply to you. If you click "Get help" on your report, your gap list is added to the message, and you can edit it before sending.</p>
+    </div>
   </div>
 </section>
 
@@ -742,10 +713,7 @@ section{padding:60px 0}
     var cta = el('div', 'rep-cta');
     var m = el('a', 'btn', 'Get help closing these gaps'); m.href = '#contact';
     m.addEventListener('click', function(){
-      var t = document.getElementById('cmsg');
-      t.value = 'I used the Datavow check (' + scope + '). Score ' + score + '%, ' + gaps.length + ' gaps:\n' + gaps.map(function(g){ return '- ' + g.g; }).join('\n') + '\n\nWhat I need help with: ';
-      var r = document.querySelector('#cform #f_region'); r.value = W.length === 2 ? 'India and EU/UK' : (W[0] === 'IN' ? 'India' : 'EU or UK');
-      document.querySelector('#cform #f_need').value = 'Readiness review';
+      zf('Need: Readiness review\nRegion: ' + (W.length === 2 ? 'India and EU/UK' : (W[0] === 'IN' ? 'India' : 'EU or UK')) + '\nDatavow check score ' + score + '%, ' + gaps.length + ' gaps:\n' + gaps.map(function(g){ return '- ' + g.g; }).join('\n') + '\n\nBusiness name:\nType of business:\nWhat I need help with: ');
     });
     var pr = el('button', 'btn ghost', 'Print or save as PDF'); pr.type = 'button'; pr.addEventListener('click', function(){ window.print(); });
     var again = el('button', 'btn ghost', 'Start over'); again.type = 'button'; again.addEventListener('click', function(){ fresh(); render(true); });
@@ -763,7 +731,9 @@ section{padding:60px 0}
     else if (S.step === 'q') map = {'y':0,'n':1,'u':2};
     if (k in map){ var bs = stage.querySelectorAll('.opt'); if (bs[map[k]]){ e.preventDefault(); bs[map[k]].click(); } }
   });
-  document.querySelectorAll('[data-need]').forEach(function(a){ a.addEventListener('click', function(){ document.querySelector('#cform #f_need').value = a.dataset.need; }); });
+  var ZF = 'https://forms.zohopublic.in/ramaaievalu1/form/DatavowEnquiry/formperma/avUs9qbgk2oGCNJDsP6Oi1ZOGfQgsxPGqfJajD52Psk';
+  function zf(msg){ document.getElementById('zf_frame').src = ZF + '?MultiLine=' + encodeURIComponent(msg); }
+  document.querySelectorAll('[data-need]').forEach(function(a){ a.addEventListener('click', function(){ zf('Need: ' + a.dataset.need + '\nBusiness name:\nType of business:\nWhere you operate:\n\n'); }); });
 
   // ---- simulator ----
   var P = {
@@ -827,24 +797,6 @@ section{padding:60px 0}
     new IntersectionObserver(function(es, ob){ es.forEach(function(e){ if (e.isIntersecting && !started){ started = true; runSim('clinic'); ob.disconnect(); } }); }, {threshold:.35}).observe(document.getElementById('demo'));
   } else { runSim('clinic'); }
 
-  // ---- contact form: map our fields to Zoho Forms ----
-  var cf = document.getElementById('cform'), sentOnce = false;
-  cf.addEventListener('submit', function(e){
-    if (cf.querySelector('[name=website_url]').value){ e.preventDefault(); return; }
-    var n = document.getElementById('f_name').value.trim().split(/\s+/);
-    document.getElementById('zf_first').value = n.shift() || '';
-    document.getElementById('zf_last').value = n.join(' ') || '-';
-    document.getElementById('zf_email').value = document.getElementById('f_email').value.trim();
-    document.getElementById('zf_msg').value = 'Business: ' + (document.getElementById('f_biz').value || '-') + '\nType: ' + (document.getElementById('f_sector').value || '-') + '\nRegion: ' + document.getElementById('f_region').value + '\nNeed: ' + document.getElementById('f_need').value + '\n\n' + document.getElementById('cmsg').value;
-    sentOnce = true;
-    var b = document.getElementById('f_send'); b.disabled = true; b.textContent = 'Sending\u2026';
-  });
-  document.querySelector('iframe[name=zf_sink]').addEventListener('load', function(){
-    if (!sentOnce) return;
-    var b = document.getElementById('f_send'); b.textContent = 'Sent'; 
-    document.getElementById('f_sent').hidden = false; cf.reset();
-    setTimeout(function(){ b.disabled = false; b.textContent = 'Send message'; }, 4000);
-  });
   fresh(); render(false);
 })();
 </script>
